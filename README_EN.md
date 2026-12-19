@@ -1,6 +1,6 @@
 [中文](README.md) | English
 
-**clifm-alternative.zsh** is a zsh extension that brings the ideas behind the [CliFM](https://github.com/leo-arch/clifm) project into a plain command-line environment, making it easier for programmers to manage their files.
+[**clifm-alternative.zsh**](https://github.com/Changes729/clifm-zsh-alternative) is a zsh extension that brings the ideas behind the [CliFM](https://github.com/leo-arch/clifm) project into a plain command-line environment, making it easier for programmers to manage their files.
 
 You can use `pushc` to push paths onto a stack, `popc` to pop them off, and `listc` to list all paths currently on the stack.
 
@@ -105,3 +105,11 @@ listc       # print all entries in storage order (old → new)
 ### Running `ls` when Enter is pressed on an empty line
 
 After sourcing this file in an interactive shell, pressing Enter on an empty (or whitespace-only) line runs `ls` directly and redraws the prompt. The command is executed by a widget — it **does not go into history**; non-empty lines behave exactly as before. Both `^M` (Enter) and `^J` are bound — and they take over only when their current binding is the default `accept-line`; custom keybindings are never overwritten (a notice is printed in that case).
+
+## Other operation examples
+
+**01 Moving files**
+
+```sh
+popc -all | xargs -d '\n' mv -t [to_dir]
+```

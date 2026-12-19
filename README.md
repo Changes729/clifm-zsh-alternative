@@ -1,6 +1,6 @@
 [English](README_EN.md) | 中文
 
-**clifm-alternative.zsh** 是一个 zsh 拓展，以在纯命令行环境也运作 [CliFM](https://github.com/leo-arch/clifm) 工程背后的理念，方便程序员管理自己的文件。
+[**clifm-alternative.zsh**](https://github.com/Changes729/clifm-zsh-alternative) 是一个 zsh 拓展，以在纯命令行环境也运作 [CliFM](https://github.com/leo-arch/clifm) 工程背后的理念，方便程序员管理自己的文件。
 
 用户可以通过 `pushc` 实现对路径的入栈操作，`popc` 实现对路径的出栈，而 `listc` 则可以查看栈内的所有路径。
 
@@ -122,3 +122,11 @@ listc       # 按存储顺序（旧 → 新）打印全部条目
 ### 空行回车执行 `ls`
 
 在交互 shell 中 source 本文件后，空行（或纯空白行）回车会直接执行 `ls` 并重绘提示符。命令由 widget 直接执行——**不进 history**；非空行行为与原来完全一致。`^M`（Enter）和 `^J` 均已绑定——仅当其当前绑定为默认 `accept-line` 时才接管，绝不覆盖自定义键位（此时会打印提示）。
+
+## 其他操作说明
+
+**01 文件移动**
+
+```sh
+popc -all | xargs -d '\n' mv -t [to_dir]
+```
