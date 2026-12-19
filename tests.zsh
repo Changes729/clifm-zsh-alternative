@@ -133,7 +133,12 @@ $FIX/d2/" "$GOT_OUT"
 
 fresh
 run "$FIX" "pushc d1 d2; popc -all; listc"
-eq "popc -all clears silently" "0||" "0|$GOT_OUT|$GOT_ERR"
+eq "popc -all pops everything (newest first) and empties buffer" "$FIX/d2/
+$FIX/d1/" "$GOT_OUT"
+
+fresh
+run "$FIX" "popc -all"
+eq "popc -all on empty buffer is silent, rc=0" "0||" "0|$GOT_OUT|$GOT_ERR"
 
 fresh
 run "$FIX" "pushc d1 d2; popc '*'"

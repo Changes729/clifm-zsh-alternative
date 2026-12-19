@@ -102,7 +102,7 @@ find . -name '*.log' | pushc   # 管道输入：每行一个路径
 ```zsh
 popc        # 弹出最近一条并打印
 popc 3      # 弹出 3 条（不足 3 条时全部弹出）
-popc -all   # 清空 buffer
+popc -all   # 弹出全部条目并打印（buffer 清空）
 ```
 
 - 弹出的条目按弹出顺序（最后 push 的最先）打印到 stdout，可以继续接管道：

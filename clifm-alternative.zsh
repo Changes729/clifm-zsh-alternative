@@ -157,7 +157,7 @@ pushc() {
 # produces no output at all and exits 0.
 #   Usage: popc          pop 1 entry
 #          popc <n>      pop n entries (pops all if fewer remain)
-#          popc -all     clear the buffer
+#          popc -all     pop every entry and print them (buffer emptied)
 #   Exit codes: 0 success (incl. empty buffer and clear); 2 usage error.
 popc() {
   emulate -L zsh
@@ -174,16 +174,6 @@ popc() {
   fi
 
   _clifm_lock
-  if (( do_clear )); then
-    if ! : > "$CLIFM_BUFFER" 2>/dev/null; then
-      _clifm_unlock
-      print -u2 -- "popc: failed to clear buffer: $CLIFM_BUFFER"
-      return 1
-    fi
-    _clifm_unlock
-    return 0
-  fi
-
   if ! _clifm_read; then
     _clifm_unlock
     return 1
@@ -192,6 +182,9 @@ popc() {
   if (( total == 0 )); then
     _clifm_unlock
     return 0            # empty buffer: fully silent
+  fi
+  if (( do_clear )); then
+    (( n = total ))     # -all pops every remaining entry
   fi
   (( n > total )) && (( n = total ))
   local keep=$(( total - n ))

@@ -89,7 +89,7 @@ find . -name '*.log' | pushc   # pipe input: one path per line
 ```zsh
 popc        # pop the most recent entry and print it
 popc 3      # pop 3 entries (all of them if fewer than 3 remain)
-popc -all   # clear the buffer
+popc -all   # pop every entry and print them (buffer emptied)
 ```
 
 - Popped entries are printed to stdout in pop order (last pushed comes first) and can be piped onward:
